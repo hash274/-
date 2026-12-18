@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пан Миколай — неофіційний фан-сайт</title>
+<meta name="description" content="Неофіційний жартівливий фан-сайт про Колю Зирянова з «Левів на джипі».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   КОЛЬОРИ — міняєш тут, міняється всюди
+   ========================================================= */
+:root{
+  --paper:#F3EEE4;   /* фон сторінки */
+  --ink:#141414;     /* чорний */
+  --blue:#BFDDF2;    /* перший екран */
+  --orange:#F08C14;  /* скошений блок за Колею */
+  --pink:#F0BED0;    /* панель «квіточки» */
+  --btn-pink:#F4A7C0;/* кнопки */
+  --red:#D0021B;     /* скошений блок за трояндами */
+  --lime:#D8F26A;    /* лайм */
+  --yellow:#FFF7B8;  /* жовта картка */
+  --navy:#4F5E92;    /* блок за Колею в дипломі */
+  --board:#1F2E26;   /* дошка (якщо картинка не завантажилась) */
+  --tape:rgba(176,176,120,.75); /* скотч */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',monospace}
+a{color:var(--ink)}
+img{display:block;max-width:100%}
+.oswald{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{max-width:1440px;margin:0 auto;overflow-x:hidden}
+section{position:relative;border-bottom:3px solid var(--ink)}
+
+/* Місце під фото: якщо файлу нема — показує пунктир і назву файлу */
+.photo{position:relative}
+.photo.empty{outline:2px dashed rgba(20,20,20,.45);outline-offset:-2px;display:flex;align-items:center;justify-content:center}
+.photo.empty::after{content:attr(data-file);font-size:13px;font-weight:600;text-align:center;padding:12px;background:rgba(255,255,255,.7)}
+
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--btn-pink);border:2px solid var(--ink);padding:12px 20px;min-height:44px;font-size:13px;font-weight:600;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:#f19bb8}
+.tape{position:absolute;top:-11px;left:50%;width:96px;height:18px;margin-left:-48px;background:var(--tape);transform:rotate(-2deg)}
+
+/* =========================================================
+   01 ПЕРШИЙ ЕКРАН
+   ========================================================= */
+.hero{background:var(--blue);overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:6px}
+.menu a{text-decoration:none;font-size:12px;font-weight:600;text-transform:uppercase;padding:12px;min-height:44px;display:flex;align-items:center}
+.menu a.active{border-bottom:2px solid var(--ink)}
+.cart{font-size:12px;font-weight:600;text-transform:uppercase}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px;padding:40px 52px 48px 56px;position:relative}
+.vertical{position:absolute;left:8px;top:270px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:600;letter-spacing:.08em}
+.hero-left{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px;position:relative}
+.hero-tag{font-size:26px;transform:rotate(-3deg);align-self:flex-start;margin-top:60px}
+.h1{margin:0;font-size:clamp(64px,10vw,150px);line-height:.86;letter-spacing:-.02em;position:relative}
+.h1 .circled{position:relative;display:inline-block}
+.h1 .oval{position:absolute;left:-5%;top:-6%;width:112%;height:120%;pointer-events:none}
+.hero-text{margin:0;font-size:15px;line-height:1.75;max-width:600px}
+.hero-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;font-size:11px;line-height:1.5}
+.hero-arrow{position:absolute;left:470px;top:150px;width:390px;height:150px;pointer-events:none}
+.hero-right{flex:1 1 420px;min-width:0;position:relative;height:560px}
+.hero-right .wedge{position:absolute;left:0;right:0;top:200px;bottom:0;background:var(--orange);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%,0 25%)}
+.hero-right .photo{position:absolute;left:0;right:0;top:40px;bottom:0}
+.hero-right .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.sticker{position:absolute;left:-28px;top:-6px;background:var(--lime);border:2px solid var(--ink);padding:6px 14px;font-size:20px;transform:rotate(-4deg);z-index:2}
+.peace{position:absolute;right:28px;top:225px;z-index:2}
+.no-photo{position:absolute;right:-14px;top:385px;font-size:26px;line-height:1.15;transform:rotate(-4deg);z-index:2}
+
+/* =========================================================
+   02 ЧИТАЦЬКИЙ ЩОДЕННИК
+   ========================================================= */
+.diary{background:#F7F4EC url(img/notebook-bg.png) left top/1440px auto repeat}
+.diary-inner{display:flex;flex-wrap:wrap;gap:40px;padding:56px 32px 40px}
+.diary-left{flex:1 1 520px;display:flex;gap:20px;align-items:center}
+.diary-title{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.diary-title .hand{font-size:32px}
+.diary-title h2{margin:0;font-size:72px;line-height:.86}
+.diary-title p{margin:6px 0 0;font-size:12px;line-height:1.75;max-width:260px}
+.poster{width:150px;height:270px;flex:0 0 auto}
+.poster img{width:100%;height:100%;object-fit:cover}
+.cards{flex:1 1 700px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;align-content:start}
+.card{position:relative;background:#fff;border:2px solid var(--ink);padding:16px 18px;font-size:13px;line-height:1.65}
+.card b{font-weight:600}
+.card.yellow{background:var(--yellow)}
+.card.pink{background:var(--btn-pink)}
+.card.sunday{grid-column:1 / -1;justify-self:center;width:min(340px,100%)}
+
+/* =========================================================
+   03 ВСІ ДІВЧАТА — КВІТОЧКИ
+   ========================================================= */
+.flowers{display:flex;flex-wrap:wrap;background:var(--paper)}
+.fl-pink{flex:0 1 440px;background:var(--pink);border-right:3px solid var(--ink);padding:36px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
+.fl-pink .hand{font-size:44px;line-height:1}
+.fl-pink .big{font-size:clamp(72px,7vw,104px);line-height:.84}
+.fl-pink small{font-size:11px;line-height:1.7;text-transform:uppercase;display:block}
+.fl-pink s{font-size:11px;text-transform:uppercase}
+.fl-flower{position:absolute;right:16px;top:30px}
+.fl-main{flex:1 1 600px;position:relative;display:flex;flex-wrap:wrap;gap:24px;padding:32px}
+.roses{flex:0 0 380px;height:380px;position:relative}
+.roses .wedge{position:absolute;inset:0;background:var(--red);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,0 30%)}
+.roses .photo{position:absolute;inset:0}
+.roses .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.hearts{position:absolute;right:20px;top:18px;z-index:2}
+.dict{flex:1 1 300px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.6}
+.dict .head{font-weight:600}
+.dict .btn{align-self:flex-start;font-size:11px;padding:10px 16px}
+.kiss{position:absolute;width:56px;pointer-events:none}
+
+/* =========================================================
+   04 ФУТБОЛ
+   ========================================================= */
+.football{background:var(--board) url(img/chalkboard-bg.png) center/cover no-repeat;color:var(--paper)}
+.fb-inner{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 32px}
+.fb-left{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
+.fb-left .hand{font-size:34px;color:var(--lime)}
+.board{border:2px solid var(--paper);padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.board .label{font-size:11px;letter-spacing:.2em}
+.score{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px}
+.score .side{font-size:40px}
+.score .num{font-size:92px;line-height:1;color:var(--lime)}
+.board p{margin:0;font-size:12px;line-height:1.65}
+.fb-right{flex:1 1 420px}
+.fb-right h2{margin:0 0 12px;font-size:64px;line-height:.9}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid var(--paper);font-size:14px}
+
+/* =========================================================
+   05 ДИПЛОМ
+   ========================================================= */
+.diploma{background:var(--lime)}
+.dp-inner{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:56px 32px}
+.dp-left{flex:1 1 360px;display:flex;flex-direction:column;gap:10px}
+.dp-left .hand{font-size:32px}
+.dp-left h2{margin:0;font-size:80px;line-height:.86}
+.dp-left p{margin:0;font-size:12px;line-height:1.75;max-width:320px}
+.dp-card{flex:1.2 1 460px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:32px 36px;display:flex;flex-direction:column;gap:12px;transform:rotate(-5deg);font-size:13px;line-height:1.6;position:relative}
+.dp-card > span:not(.title):not(.sub):not(.dp-q){padding-right:70px}
+.dp-card .title{text-align:center;font-size:30px;letter-spacing:.1em}
+.dp-card .sub{text-align:center;font-size:11px}
+.dp-card hr{border:0;border-top:1.5px solid var(--ink);margin:4px 0}
+.dp-sign{display:flex;justify-content:space-between;align-items:flex-end}
+.dp-sign .hand{font-size:24px}
+.dp-q{position:absolute;right:34px;bottom:36px;font-size:120px;line-height:1}
+.dp-right{flex:1 1 320px;position:relative;height:420px}
+.dp-right .navy{position:absolute;right:40px;top:70px;width:280px;height:310px;background:var(--navy)}
+.dp-right .circle{position:absolute;right:250px;bottom:30px;width:160px;height:160px;border-radius:50%;background:var(--navy)}
+.dp-right .photo{position:absolute;inset:0}
+.dp-right .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.dp-arrow{position:absolute;left:-10px;top:40px;z-index:2}
+
+/* =========================================================
+   ПІДВАЛ
+   ========================================================= */
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px 32px;font-size:11px}
+
+/* =========================================================
+   МОБІЛЬНА ВЕРСІЯ
+   ========================================================= */
+@media (max-width:900px){
+  .hero-arrow,.vertical{display:none}
+  .hero-row{padding:24px 20px 40px}
+  .hero-tag{margin-top:0}
+  .hero-right{height:460px}
+  .cards{grid-template-columns:1fr}
+  .roses{flex:1 1 100%;height:340px}
+  .diary-left{flex-wrap:wrap}
+  .poster{width:120px;height:210px}
+  .dp-right{height:360px}
+  .dp-right .circle{right:auto;left:0}
+  .dp-card{flex-basis:100%}
+  .fl-pink{flex-basis:100%;border-right:0;border-bottom:3px solid var(--ink)}
+  .dp-card{transform:rotate(-2deg)}
+  .diary-title h2,.dp-left h2{font-size:56px}
+  .fb-right h2{font-size:48px}
+  .score .num{font-size:64px}.score .side{font-size:28px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ======================= 01 ПЕРШИЙ ЕКРАН ======================= -->
+<section class="hero" id="home">
+  <header class="nav">
+    <a class="logo" href="#home">коля*</a>
+    <nav class="menu" aria-label="Головне меню">
+      <a class="active" href="#home">Головна</a>
+      <a href="#diary">Бібліотека</a>
+      <a href="#flowers">Квіточки</a>
+      <a href="#football">Футбол</a>
+    </nav>
+    <span class="cart">Книжок у кошику (37, жодної не відкрито)</span>
+  </header>
+
+  <div class="hero-row">
+    <span class="vertical">НЕОФІЦІЙНИЙ ФАН-САЙТ · ЖОДНУ КНИЖКУ НЕ ПЕРЕВІРЕНО</span>
+
+    <div class="hero-left">
+      <span class="hand hero-tag">найначитаніший лев на джипі*</span>
+      <h1 class="oswald h1">Пан<br><span class="circled">Миколай
+        <svg class="oval" viewBox="0 0 400 140" preserveAspectRatio="none" fill="none" stroke="#D8F26A" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M30 80 C20 20 330 0 380 50 C420 100 160 140 60 120 C10 110 40 60 120 40"/></svg></span></h1>
+      <p class="hero-text">Коля прочитав стільки книжок, що бібліотека досі намагається з’ясувати, які саме. Ми теж не знаємо. <b>Він теж.</b> Але звучало переконливо, а це в літературі головне.</p>
+      <div class="hero-bottom">
+        <a class="btn" href="#diary">Спитати назву книжки
+          <svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 6h31M26 1l6 5-6 5"/></svg></a>
+        <div class="stats">
+          <span>книжок прочитано<br><b>багато*</b></span>
+          <span>*джерело<br><b>сам Коля</b></span>
+          <span>свідків<br><b>0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- велика стрілка від заголовка до фото -->
+    <svg class="hero-arrow" viewBox="0 0 390 150" fill="none" aria-hidden="true">
+      <path d="M14 125 C 10 40 200 -10 340 70" stroke="#141414" stroke-width="26" stroke-linecap="round"/>
+      <path d="M14 125 C 10 40 200 -10 340 70" stroke="#BFDDF2" stroke-width="18" stroke-linecap="round"/>
+      <path d="M315 40 L382 112 L292 110 Z" fill="#BFDDF2" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="hero-right">
+      <div class="wedge" aria-hidden="true"></div>
+      <div class="photo" data-file="img/kolya-hero.png">
+        <img src="img/kolya-hero.png" alt="Коля Зирянов показує «peace»" onerror="this.parentNode.classList.add('empty');this.remove()">
+      </div>
+      <span class="hand sticker">доказ №1: НЕ тримає книжку</span>
+      <svg class="peace" width="46" height="60" viewBox="0 0 46 60" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 30 L8 6 C7 2 13 1 14 5 L19 26 M19 26 L22 4 C23 0 29 1 28 5 L25 28"/>
+        <path d="M12 30 C6 32 6 40 10 44 C14 54 32 56 37 46 C40 40 40 32 36 30 C32 27 26 28 25 28 C20 28 14 30 12 30 Z"/>
+        <path d="M18 38 C22 36 28 36 30 40"/>
+      </svg>
+      <span class="hand no-photo">не знайшов фото<br>з книжкою</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 ЧИТАЦЬКИЙ ЩОДЕННИК ======================= -->
+<section class="diary" id="diary">
+  <div class="diary-inner">
+    <div class="diary-left">
+      <div class="diary-title">
+        <span class="hand">таємний</span>
+        <h2 class="oswald">Читацький<br>щоденник<br>Колі</h2>
+        <p>Знайдено між сидіннями джипа. Публікуємо без редагування, бо редагувати було нічого.</p>
+      </div>
+      <div class="photo poster" data-file="img/poster-diary.png">
+        <img src="img/poster-diary.png" alt="Постер «Щоденник Колюні»" onerror="this.parentNode.classList.add('empty');this.remove()">
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card" style="transform:rotate(-1deg)"><span class="tape"></span><b>ПОНЕДІЛОК.</b> Купив книжку. Дуже товста. Відчуваю себе розумнішим вже від обкладинки.</div>
+      <div class="card" style="transform:rotate(1deg)"><span class="tape"></span><b>ВІВТОРОК.</b> Прочитав анотацію. Сюжет зрозумілий. Кінцівку можна не читати, і так видно, що всі помруть або одружаться.</div>
+      <div class="card" style="transform:rotate(.5deg)"><span class="tape"></span><b>СЕРЕДА.</b> Сказав на записі, що прочитав. Технічно — так. Анотацію. Двічі.</div>
+      <div class="card yellow" style="transform:rotate(-1.5deg)"><span class="tape"></span><b>ЧЕТВЕР.</b> Хтось у джипі спитав назву. Сказав «ну та, відома». Більше ніхто нічого не питав. Перемога.</div>
+      <div class="card" style="transform:rotate(1deg)"><span class="tape"></span><b>П’ЯТНИЦЯ.</b> Відкрив на 212-й сторінці. Там закладка. Отже, дочитав до 212-ї. Логіка залізна.</div>
+      <div class="card" style="transform:rotate(-.5deg)"><span class="tape"></span><b>СУБОТА.</b> Купив ще три. Читати не буду, дивлюсь, як вони стоять на полиці. Красиво стоять. Розумно.</div>
+      <div class="card pink sunday" style="transform:rotate(1.5deg)"><span class="tape"></span><b>НЕДІЛЯ.</b> Вихідний від читання. Дивився футбол. Див. розділ «Футбол», там усе серйозніше.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 ВСІ ДІВЧАТА — КВІТОЧКИ ======================= -->
+<section class="flowers" id="flowers">
+  <div class="fl-pink">
+    <span class="hand">Всі дівчата —</span>
+    <span class="oswald big">Квіт-<br>очки!</span>
+    <small>Всі. Без винятків.<br>Навіть ті, що не відповідають.</small>
+    <s>Особливо ті, що не відповідають</s>
+    <svg class="fl-flower" width="64" height="64" viewBox="0 0 54 54" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="6"/><path d="M27 21 C22 6 32 6 27 21 M33 27 C48 22 48 32 33 27 M27 33 C32 48 22 48 27 33 M21 27 C6 32 6 22 21 27"/></svg>
+    <img class="kiss" src="img/kiss.png" alt="" style="left:300px;top:250px;transform:rotate(-12deg)" onerror="this.remove()">
+  </div>
+
+  <div class="fl-main">
+    <div class="roses">
+      <div class="wedge" aria-hidden="true"></div>
+      <div class="photo" data-file="img/kolya-roses.png">
+        <img src="img/kolya-roses.png" alt="Коля з букетом троянд" onerror="this.parentNode.classList.add('empty');this.remove()">
+      </div>
+      <svg class="hearts" width="56" height="50" viewBox="0 0 56 50" aria-hidden="true">
+        <path d="M18 46 C4 34 0 26 2 18 C4 10 14 8 18 16 C22 8 32 10 34 18 C36 26 30 34 18 46 Z" fill="#141414"/>
+        <path d="M42 22 C35 16 33 12 34 8 C35 4 40 3 42 7 C44 3 49 4 50 8 C51 12 48 16 42 22 Z" fill="#141414"/>
+      </svg>
+    </div>
+
+    <div class="dict">
+      <span class="head">БОТАНІЧНИЙ ДОВІДНИК КОЛІ<br>видання перше, неповне</span>
+      <span><b>Ромашка</b> — та, що написала першою.</span>
+      <span><b>Троянда</b> — та, що третій день «зайнята».</span>
+      <span><b>Кактус</b> — та, що спитала назву книжки.</span>
+      <span><b>Соняшник</b> — та, що крутиться за ним по залу на концерті.</span>
+      <span><b>Гербарій</b> — усі попередні. Зберігаються дбайливо, показуються рідко.</span>
+      <a class="btn" href="#flowers">Стати квіточкою</a>
+    </div>
+
+    <img class="kiss" src="img/kiss.png" alt="" style="left:10px;top:10px;transform:rotate(-15deg)" onerror="this.remove()">
+    <img class="kiss" src="img/kiss.png" alt="" style="right:20px;top:10px;transform:rotate(-20deg)" onerror="this.remove()">
+    <img class="kiss" src="img/kiss.png" alt="" style="left:420px;bottom:70px;transform:rotate(-25deg)" onerror="this.remove()">
+    <img class="kiss" src="img/kiss.png" alt="" style="right:40px;bottom:-8px;width:84px;transform:rotate(15deg)" onerror="this.remove()">
+  </div>
+</section>
+
+<!-- ======================= 04 ФУТБОЛ ======================= -->
+<section class="football" id="football">
+  <div class="fb-inner">
+    <div class="fb-left">
+      <span class="hand">футбольний фанат. не лікується.</span>
+      <div class="board">
+        <span class="label">ТАБЛО · ДИВАН АРЕНА</span>
+        <div class="score">
+          <svg width="44" height="80" viewBox="0 0 44 80" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M30 2 L6 42 L22 42 L12 78 L40 30 L24 30 L36 2 Z"/></svg>
+          <span class="oswald side">Коля</span>
+          <span class="oswald num">47 : 0</span>
+          <span class="oswald side">Суддя</span>
+        </div>
+        <p>Рахунок — кількість разів, коли Коля пояснив судді правила.<br>Суддя нічого не чув. Сусіди чули все.</p>
+      </div>
+    </div>
+
+    <div class="fb-right">
+      <h2 class="oswald">Статистика<br>гравця</h2>
+      <div class="row"><span>Позиція</span><span>тренер з дивану</span></div>
+      <div class="row"><span>Найкращий удар</span><span>по столу після пенальті</span></div>
+      <div class="row"><span>Сезонів «цього року точно наш»</span><span>усі</span></div>
+      <div class="row"><span>Спокійно додивився матч</span><span><s>жодного разу</s></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 ДИПЛОМ ======================= -->
+<section class="diploma" id="diploma">
+  <div class="dp-inner">
+    <div class="dp-left">
+      <span class="hand">так, це правда:</span>
+      <h2 class="oswald">Коля —<br>економіст</h2>
+      <p>Вчився на економічному факультеті. Знання застосовує щодня: дивиться на ціни й каже «нічого собі».</p>
+    </div>
+
+    <div class="dp-card">
+      <span class="oswald title">Диплом</span>
+      <span class="sub">видано Миколі, який прийшов вчитись рахувати гроші, а пішов їх заробляти розмовами</span>
+      <hr>
+      <span><b>Макроекономіка:</b> на рівні «долар дорогий».</span>
+      <span><b>Бізнес-план:</b> сісти в джип → говорити три години → ??? → прибуток.</span>
+      <span><b>Найвигідніша інвестиція в історії факультету:</b> мікрофон. Окупився.</span>
+      <div class="dp-sign"><span class="hand">Деканат у шоці</span><span style="font-size:10px">М.П.</span></div>
+      <span class="hand dp-q" aria-hidden="true">?</span>
+    </div>
+
+    <div class="dp-right">
+      <div class="navy" aria-hidden="true"></div>
+      <div class="circle" aria-hidden="true"></div>
+      <div class="photo" data-file="img/kolya-diploma.png">
+        <img src="img/kolya-diploma.png" alt="Коля з дипломом" onerror="this.parentNode.classList.add('empty');this.remove()">
+      </div>
+      <svg class="dp-arrow" width="96" height="40" viewBox="0 0 96 40" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10 C20 30 40 30 44 18 C48 6 34 8 38 20 C42 32 70 30 90 22 M80 14 L92 22 L80 30"/></svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Неофіційний фан-сайт. Зроблено з любов’ю фанатом, не командою «Левів на джипі».</span>
+  <span>коля* © 2026 · усі квіточки захищені</span>
+</footer>
+
+</main>
+</body>
+</html>
