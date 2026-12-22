@@ -68,11 +68,10 @@ section{position:relative;border-bottom:3px solid var(--ink)}
 .stats{display:flex;flex-wrap:wrap;gap:28px;font-size:11px;line-height:1.5}
 .hero-arrow{position:absolute;left:470px;top:150px;width:390px;height:150px;pointer-events:none}
 .hero-right{flex:1 1 420px;min-width:0;position:relative;height:560px}
-.hero-right .wedge{position:absolute;left:0;right:0;top:200px;bottom:0;background:var(--orange);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%,0 25%)}
 .hero-right .photo{position:absolute;left:0;right:0;top:40px;bottom:0}
+/* ↑ фото = помаранчева фігура + Коля, експорт з Figma однією картинкою */
 .hero-right .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .sticker{position:absolute;left:-28px;top:-6px;background:var(--lime);border:2px solid var(--ink);padding:6px 14px;font-size:20px;transform:rotate(-4deg);z-index:2}
-.peace{position:absolute;right:28px;top:225px;z-index:2}
 .no-photo{position:absolute;right:-14px;top:385px;font-size:26px;line-height:1.15;transform:rotate(-4deg);z-index:2}
 
 /* =========================================================
@@ -105,8 +104,7 @@ section{position:relative;border-bottom:3px solid var(--ink)}
 .fl-pink s{font-size:11px;text-transform:uppercase}
 .fl-flower{position:absolute;right:16px;top:30px}
 .fl-main{flex:1 1 600px;position:relative;display:flex;flex-wrap:wrap;gap:24px;padding:32px}
-.roses{flex:0 0 380px;height:380px;position:relative}
-.roses .wedge{position:absolute;inset:0;background:var(--red);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,0 30%)}
+.roses{flex:0 0 380px;height:372px;position:relative}
 .roses .photo{position:absolute;inset:0}
 .roses .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .hearts{position:absolute;right:20px;top:18px;z-index:2}
@@ -149,12 +147,9 @@ section{position:relative;border-bottom:3px solid var(--ink)}
 .dp-sign{display:flex;justify-content:space-between;align-items:flex-end}
 .dp-sign .hand{font-size:24px}
 .dp-q{position:absolute;right:34px;bottom:36px;font-size:120px;line-height:1}
-.dp-right{flex:1 1 320px;position:relative;height:420px}
-.dp-right .navy{position:absolute;right:40px;top:70px;width:280px;height:310px;background:var(--navy)}
-.dp-right .circle{position:absolute;right:250px;bottom:30px;width:160px;height:160px;border-radius:50%;background:var(--navy)}
+.dp-right{flex:0 1 440px;position:relative;height:420px}
 .dp-right .photo{position:absolute;inset:0}
 .dp-right .photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.dp-arrow{position:absolute;left:-10px;top:40px;z-index:2}
 
 /* =========================================================
    ПІДВАЛ
@@ -174,8 +169,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   .diary-left{flex-wrap:wrap}
   .poster{width:120px;height:210px}
   .dp-right{height:360px}
-  .dp-right .circle{right:auto;left:0}
-  .dp-card{flex-basis:100%}
+    .dp-card{flex-basis:100%}
   .fl-pink{flex-basis:100%;border-right:0;border-bottom:3px solid var(--ink)}
   .dp-card{transform:rotate(-2deg)}
   .diary-title h2,.dp-left h2{font-size:56px}
@@ -226,16 +220,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     </svg>
 
     <div class="hero-right">
-      <div class="wedge" aria-hidden="true"></div>
       <div class="photo" data-file="img/kolya-hero.png">
         <img src="img/kolya-hero.png" alt="Коля Зирянов показує «peace»" onerror="this.parentNode.classList.add('empty');this.remove()">
       </div>
       <span class="hand sticker">доказ №1: НЕ тримає книжку</span>
-      <svg class="peace" width="46" height="60" viewBox="0 0 46 60" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 30 L8 6 C7 2 13 1 14 5 L19 26 M19 26 L22 4 C23 0 29 1 28 5 L25 28"/>
-        <path d="M12 30 C6 32 6 40 10 44 C14 54 32 56 37 46 C40 40 40 32 36 30 C32 27 26 28 25 28 C20 28 14 30 12 30 Z"/>
-        <path d="M18 38 C22 36 28 36 30 40"/>
-      </svg>
       <span class="hand no-photo">не знайшов фото<br>з книжкою</span>
     </div>
   </div>
@@ -280,7 +268,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
   <div class="fl-main">
     <div class="roses">
-      <div class="wedge" aria-hidden="true"></div>
       <div class="photo" data-file="img/kolya-roses.png">
         <img src="img/kolya-roses.png" alt="Коля з букетом троянд" onerror="this.parentNode.classList.add('empty');this.remove()">
       </div>
@@ -355,12 +342,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     </div>
 
     <div class="dp-right">
-      <div class="navy" aria-hidden="true"></div>
-      <div class="circle" aria-hidden="true"></div>
       <div class="photo" data-file="img/kolya-diploma.png">
         <img src="img/kolya-diploma.png" alt="Коля з дипломом" onerror="this.parentNode.classList.add('empty');this.remove()">
       </div>
-      <svg class="dp-arrow" width="96" height="40" viewBox="0 0 96 40" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10 C20 30 40 30 44 18 C48 6 34 8 38 20 C42 32 70 30 90 22 M80 14 L92 22 L80 30"/></svg>
     </div>
   </div>
 </section>
